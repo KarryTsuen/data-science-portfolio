@@ -36,8 +36,10 @@
     .skill-table td:first-child{width:190px;font-weight:600;white-space:nowrap}
     .block{margin-bottom:var(--space-16)}.block h2{font-size:clamp(1.6rem,.9rem + 2vw,2.4rem);margin-bottom:var(--space-4)}.block .lead{color:var(--color-text);font-size:var(--text-sm);line-height:1.6;max-width:80ch;margin-bottom:var(--space-6)}
     .vtable-note{margin-top:var(--space-5);font-family:var(--font-display);font-weight:600;font-size:var(--text-lg);line-height:1.35;max-width:none}
-    .viz-figure{display:grid;gap:var(--space-6)}
+    .viz-figure{display:grid;gap:var(--space-10)}
+    .viz-figure figure{margin:0}
     .viz-figure img{width:100%;height:auto;display:block;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:#fff}
+    .viz-figure figcaption{margin-top:var(--space-3);font-size:var(--text-sm);line-height:1.6;color:var(--color-text-muted);max-width:80ch}
     .contact{text-align:left}.contact h2{font-size:var(--text-2xl);max-width:16ch;margin-block:var(--space-3) var(--space-6)}.contact p{color:var(--color-text-muted);max-width:52ch}.contact-row{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}footer{border-top:1px solid var(--color-border);padding-block:var(--space-8);font-size:var(--text-xs);color:var(--color-text-muted)}.footer-row{display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}.reveal{opacity:0;transform:translateY(18px);transition:opacity 700ms cubic-bezier(.16,1,.3,1),transform 700ms cubic-bezier(.16,1,.3,1)}.reveal.visible{opacity:1;transform:none}
     @media(min-width:760px){.container{width:min(calc(100% - 2 * var(--space-8)),var(--content-wide))}.section-head{grid-template-columns:1fr 1fr;align-items:end}}
     @media(min-width:860px){.why-media{grid-template-columns:1.15fr .85fr;align-items:start}.data-source{grid-template-columns:1fr 1fr;gap:var(--space-8)}}
@@ -143,13 +145,40 @@
         <h2>Visualization of our research result.</h2>
         <p class="lead">Using Sankey diagrams, pie charts, word clouds and maps to present different speaker types’ stances, the various governance pain points and incident types, and their distribution within the city.</p>
         <div class="viz-figure">
-          <img src="./assets/%E3%80%90Figure%201%E3%80%91.jpg" alt="Figure 1 — Sankey diagrams of speaker types and stances" loading="lazy">
-          <img src="./assets/%E3%80%90Figure%202%E3%80%91.jpg" alt="Figure 2 — Pie charts and word clouds for governance pain points" loading="lazy">
-          <img src="./assets/%E3%80%90Figure%203%E3%80%91.jpg" alt="Figure 3 — Pie charts and word clouds for incidents and events" loading="lazy">
-          <img src="./assets/%E3%80%90Figure%204%E3%80%91.jpg" alt="Figure 4 — District map with place-name word clouds" loading="lazy">
-          <img src="./assets/%E3%80%90Figure%206%E3%80%91.jpg" alt="Figure 6 — District heatmap of governance pain points" loading="lazy">
-          <img src="./assets/%E3%80%90Figure%207%E3%80%91.jpg" alt="Figure 7 — District heatmap of incident types" loading="lazy">
-          <img src="./assets/%E3%80%90Figure%208%E3%80%91.jpg" alt="Figure 8 — Citizens' suggestions and opinions" loading="lazy">
+          <figure>
+            <img src="./assets/%E3%80%90Figure%201%E3%80%91.jpg" alt="Sankey diagram of speaker types and stances" loading="lazy">
+            <figcaption>This Sankey diagram shows how speaker types and stances were coded together. Residents and e-bike owners hold the largest shares of speaker-type assignments, while neutral and negative-only comments are the two most frequent stances. Band widths reflect counts, so group size affects the comparison — and with a stance micro-F1 of 0.45, these patterns are exploratory.</figcaption>
+          </figure>
+
+          <figure>
+            <img src="./assets/%E3%80%90Figure%202%E3%80%91.jpg" alt="Pie chart of governance pain points with word cloud" loading="lazy">
+            <figcaption>The pie summarises 8,856 classifiable governance pain-point labels. Competition with motor traffic accounts for 16.8%, followed by a lack of non-motorised infrastructure at 15.9% and parking or riding on sidewalks at 12.9%. The word cloud adds labels the twelve core classes cannot hold, including complicated registration and inconsistent enforcement.</figcaption>
+          </figure>
+
+          <figure>
+            <img src="./assets/%E3%80%90Figure%203%E3%80%91.jpg" alt="Pie chart of incidents and events with word cloud" loading="lazy">
+            <figcaption>The right-hand pie applies the same reading to 4,506 event labels: impoundment or an official penalty dominates at 55.1%, with traffic crashes at 14.7%. Read together, the two views show road-space conflicts and administrative procedure both shaping the discussion.</figcaption>
+          </figure>
+
+          <figure>
+            <img src="./assets/%E3%80%90Figure%204%E3%80%91.jpg" alt="District map with place-name word clouds" loading="lazy">
+            <figcaption>Mapping the mentioned locations places most of them inside the second ring, the near-central belt — so the pressure concentrates in the urban core and near-central areas. The word clouds say the same thing: metro entrances, wholesale markets, bridges and tunnels are where the problems accumulate.</figcaption>
+          </figure>
+
+          <figure>
+            <img src="./assets/%E3%80%90Figure%206%E3%80%91.jpg" alt="District heatmap of governance pain points" loading="lazy">
+            <figcaption>Counting how often each district mentions each pain point shows the same pattern: the core and near-central districts cover almost every category in our taxonomy, which makes them the main battleground for e-bike governance.</figcaption>
+          </figure>
+
+          <figure>
+            <img src="./assets/%E3%80%90Figure%207%E3%80%91.jpg" alt="District heatmap of incident types" loading="lazy">
+            <figcaption>The incident heatmap reads differently from the pain-point one: penalty counts sit highest in Tianhe, Baiyun and Panyu, while the accident and fire columns single out other districts. A district with many penalties is not automatically the district with the most crashes.</figcaption>
+          </figure>
+
+          <figure>
+            <img src="./assets/%E3%80%90Figure%208%E3%80%91.jpg" alt="Citizens' suggestions and opinions" loading="lazy">
+            <figcaption>Citizens' suggestions: stronger enforcement and oversight accounts for 53.7%, followed by improvements to roads and facilities at 8.2%. The word cloud shows how specific the proposals get — more lanes for non-motorised traffic, simpler registration — which is why the scope of regulation is contested.</figcaption>
+          </figure>
         </div>
       </div>
 
