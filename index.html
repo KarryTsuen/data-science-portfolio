@@ -29,6 +29,9 @@
     .data-source{display:grid;gap:var(--space-8);margin-bottom:var(--space-16)}.ds-col{display:grid;gap:var(--space-4);align-content:start}.ds-col p{font-size:var(--text-sm);line-height:1.65}.data-source h3{font-size:var(--text-lg);line-height:1.25;font-family:var(--font-display);font-weight:600}
     .ds-intro{display:grid;grid-template-columns:auto 1fr;gap:var(--space-4);align-items:start}.ds-logo{width:56px;height:auto}
     .ds-pic{width:100%;height:auto;display:block;border-radius:var(--radius-md);border:1px solid var(--color-border);background:#fff}
+    .ds-table{width:100%;border-collapse:collapse;font-size:11.5px}
+    .ds-table th,.ds-table td{border:1px solid var(--color-border);padding:6px 8px;text-align:left;vertical-align:top}
+    .ds-table th{background:var(--color-surface-offset);font-weight:700}
     .block{margin-bottom:var(--space-16)}.block h2{font-size:clamp(1.6rem,.9rem + 2vw,2.4rem);margin-bottom:var(--space-4)}.block .lead{color:var(--color-text);font-size:var(--text-sm);line-height:1.6;max-width:80ch;margin-bottom:var(--space-6)}
     .vtable-note{margin-top:var(--space-5);font-family:var(--font-display);font-weight:600;font-size:var(--text-lg);line-height:1.35;max-width:none}
     .viz-figure{display:grid;gap:var(--space-6)}
@@ -100,13 +103,13 @@
 
           <h3>DeepSeek – V4.1 – Flash LLM for Semantic Analysis and Modelling</h3>
 
-          <table class="ds-table" style="width:100%;border-collapse:collapse;font-size:11.5px">
-            <thead><tr><th style="border:1px solid var(--color-border);padding:6px 8px;background:var(--color-surface-offset);text-align:left">Columns</th><th style="border:1px solid var(--color-border);padding:6px 8px;background:var(--color-surface-offset);text-align:left">Content</th><th style="border:1px solid var(--color-border);padding:6px 8px;background:var(--color-surface-offset);text-align:left">Figure</th></tr></thead>
+          <table class="ds-table">
+            <thead><tr><th>Columns</th><th>Content</th><th>Figure</th></tr></thead>
             <tbody>
-              <tr><td style="border:1px solid var(--color-border);padding:6px 8px">E, F</td><td style="border:1px solid var(--color-border);padding:6px 8px">Speaker type and stance</td><td style="border:1px solid var(--color-border);padding:6px 8px">Sankey diagram</td></tr>
-              <tr><td style="border:1px solid var(--color-border);padding:6px 8px">G, H</td><td style="border:1px solid var(--color-border);padding:6px 8px">Governance pain points and additional labels</td><td style="border:1px solid var(--color-border);padding:6px 8px">Left pie and word cloud</td></tr>
-              <tr><td style="border:1px solid var(--color-border);padding:6px 8px">I, J</td><td style="border:1px solid var(--color-border);padding:6px 8px">Events and outcomes and additional labels</td><td style="border:1px solid var(--color-border);padding:6px 8px">Right pie and word cloud</td></tr>
-              <tr><td style="border:1px solid var(--color-border);padding:6px 8px">N, O</td><td style="border:1px solid var(--color-border);padding:6px 8px">Recommendation categories and subcategories</td><td style="border:1px solid var(--color-border);padding:6px 8px">Recommendation pie and word cloud</td></tr>
+              <tr><td>E, F</td><td>Speaker type and stance</td><td>Sankey diagram</td></tr>
+              <tr><td>G, H</td><td>Governance pain points and additional labels</td><td>Left pie and word cloud</td></tr>
+              <tr><td>I, J</td><td>Events and outcomes and additional labels</td><td>Right pie and word cloud</td></tr>
+              <tr><td>N, O</td><td>Recommendation categories and subcategories</td><td>Recommendation pie and word cloud</td></tr>
             </tbody>
           </table>
 
@@ -148,6 +151,8 @@
 <footer><div class="container footer-row"><span>© <span id="year"></span> XIE ZHIQUAN</span><span>Built with semantic HTML, CSS, and a little JavaScript.</span></div></footer>
 <script>
 (function(){const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';const icon=()=>t.innerHTML=d==='dark'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';r.setAttribute('data-theme',d);icon();t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';r.setAttribute('data-theme',d);t.setAttribute('aria-label','Switch to '+(d==='dark'?'light':'dark')+' mode');icon()})})();
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){observer.observe(el)});
+document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body></html>
